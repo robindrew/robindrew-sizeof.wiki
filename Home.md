@@ -1,19 +1,22 @@
 Welcome to the robindrew-sizeof wiki!
 
-** Memory Calculations
+### Memory Calculations
 There is no built-in functionality in Java for programmatically measuring the memory usage of an object. There are a number of tools for debugging the Java heap at runtime, but only a handful of libraries to resolve this specific problem. This project is one of those solutions, and is now over 8 years old. It provides a quick way of calculating the size of an object using reflection and shortcuts where possible to perform particularly fast programmatic calculation.
 
-** Getting Started
+### Getting Started
 To calculate the size of an object, simply create a MemoryCalculator then call the sizeOf method.
 
+```java
 long bytes = new MemoryCalculator().sizeOf(object);
 Architecture
-The IArchitecture contains the basic rules for determining the size of any object or primitive. Currently three architectures are supplied:
+```
 
-The Architecture32 which provides the rules for full 32 bit Java.
-The Architecture64 which provides the rules for full 64 bit Java.
-The Architecture64Compressed which provides the rules for 64 bit Java with compressed pointers enabled (the default for most JVMs).
-Class Definitions
+The IArchitecture contains the basic rules for determining the size of any object or primitive. Currently three architectures are supplied:
+* The Architecture32 which provides the rules for full 32 bit Java.
+* The Architecture64 which provides the rules for full 64 bit Java.
+* The Architecture64Compressed which provides the rules for 64 bit Java with compressed pointers enabled (the default for most JVMs).
+
+### Class Definitions
 The IClassDefinitionMap contains the rules for determining the size of any object based on its class. You can configure the default map by writing your own ClassDefinition objects to further optimize the size calculations or circumvent the default rules. There are a few convenience methods to ignore classes and fields.
 
 IArchitecture arch = new Architecture64Compressed();
