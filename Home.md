@@ -109,10 +109,7 @@ Array Rules:
 ### Compressed Pointers
 It is helpful to note that from 32-bit to 64-bit, object references (for fields and arrays) double from 4 to 8 bytes, and the base object size doubles from 8 to 16 bytes. What is interesting however is how 64-bit compressed pointers reduce object references back to 4 bytes. They also reduce the base object size from 16 to 12 bytes. Overall compressed pointers provide a very significant reduction in memory usage compared to full 64-bit pointers.
 
-<div class="panel panel-success">
-<div class="panel-heading">
-<h3 class="panel-title">Basic Types</h3>
-</div>
+### Basic Types
 <table class="table">
 <tr><th>Object</th><th>32-bit</th><th>64-bit**</th><th>64-bit</th></tr>
 <tr><td>Object Field</td><td>4 bytes</td><td>4 bytes</td><td>8 bytes</td></tr>
@@ -132,12 +129,8 @@ It is helpful to note that from 32-bit to 64-bit, object references (for fields 
 <tr><td>Thread</td><td colspan='3'>&gt; 176 bytes</tr>
 <tr><td>GregorianCalendar</td><td colspan='3'>&gt; 460 bytes</tr>
 </table>
-</div>
 
-<div class="panel panel-info">
-<div class="panel-heading">
-<h3 class="panel-title">Collections</h3>
-</div>
+### Collections
 <table class="table">
 <tr><th>Object</th><th>32-bit</th><th>64-bit**</th><th>64-bit</th></tr>
 <tr><td>ArrayList</td><td>40(+4) bytes</td><td>40(+4) bytes</td><td>64 (+8) bytes</td></tr>
@@ -155,4 +148,3 @@ It is helpful to note that from 32-bit to 64-bit, object references (for fields 
 <tr><td>ArrayBlockingQueue</td><td colspan='3'>144 (+4) bytes</td></tr>
 <tr><td>LinkedBlockingQueue</td><td colspan='3'>200 (+216) bytes</td></tr>
 </table>
-</div>
