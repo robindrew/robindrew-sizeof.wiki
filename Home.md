@@ -1,14 +1,9 @@
 Welcome to the robindrew-sizeof wiki!
 
-Memory Calculations
+** Memory Calculations
 There is no built-in functionality in Java for programmatically measuring the memory usage of an object. There are a number of tools for debugging the Java heap at runtime, but only a handful of libraries to resolve this specific problem. This project is one of those solutions, and is now over 8 years old. It provides a quick way of calculating the size of an object using reflection and shortcuts where possible to perform particularly fast programmatic calculation.
 
-Downloads
-The library is very small, click on one of the following links to download the code.
-
- Binary Download (gzipped tar)
- Source Download (gzipped tar)
-Getting Started
+** Getting Started
 To calculate the size of an object, simply create a MemoryCalculator then call the sizeOf method.
 
 long bytes = new MemoryCalculator().sizeOf(object);
