@@ -109,3 +109,50 @@ Array Rules:
 ### Compressed Pointers
 It is helpful to note that from 32-bit to 64-bit, object references (for fields and arrays) double from 4 to 8 bytes, and the base object size doubles from 8 to 16 bytes. What is interesting however is how 64-bit compressed pointers reduce object references back to 4 bytes. They also reduce the base object size from 16 to 12 bytes. Overall compressed pointers provide a very significant reduction in memory usage compared to full 64-bit pointers.
 
+	<div class="panel panel-success">
+		<div class="panel-heading">
+			<h3 class="panel-title">Basic Types</h3>
+		</div>
+		<table class="table">
+			<tr><th>Object</th><th>32-bit</th><th>64-bit**</th><th>64-bit</th></tr>
+			<tr><td>Object Field</td><td>4 bytes</td><td>4 bytes</td><td>8 bytes</td></tr>
+			<tr><td>Object Array Element</td><td>4 bytes</td><td>4 bytes</td><td>8 bytes</td></tr>
+			<tr><td>Object</td><td>8 bytes</td><td>16 bytes</td><td>16 bytes</td></tr>
+			<tr><td>Boolean</td><td>16 bytes</td><td>16 bytes</td><td>24 bytes</td></tr>
+			<tr><td>Byte</td><td>16 bytes</td><td>16 bytes</td><td>24 bytes</td></tr>
+			<tr><td>Short</td><td>16 bytes</td><td>16 bytes</td><td>24 bytes</td></tr>
+			<tr><td>Integer</td><td>16 bytes</td><td>16 bytes</td><td>24 bytes</td></tr>
+			<tr><td>Long</td><td>16 bytes</td><td>24 bytes</td><td>24 bytes</td></tr>
+			<tr><td>Float</td><td>16 bytes</td><td>16 bytes</td><td>24 bytes</td></tr>
+			<tr><td>Double</td><td>16 bytes</td><td>24 bytes</td><td>24 bytes</td></tr>
+			<tr><td>Currency</td><td colspan='3'>16 bytes</tr>
+			<tr><td>Date</td><td colspan='3'>&gt; 24 bytes</tr>
+			<tr><td>BigInteger</td><td colspan='3'>&gt; 56 bytes</tr>
+			<tr><td>BigDecimal</td><td colspan='3'>&gt; 144 bytes</tr>
+			<tr><td>Thread</td><td colspan='3'>&gt; 176 bytes</tr>
+			<tr><td>GregorianCalendar</td><td colspan='3'>&gt; 460 bytes</tr>
+		</table>
+	</div>
+
+	<div class="panel panel-info">
+		<div class="panel-heading">
+			<h3 class="panel-title">Collections</h3>
+		</div>
+		<table class="table">
+			<tr><th>Object</th><th>32-bit</th><th>64-bit**</th><th>64-bit</th></tr>
+			<tr><td>ArrayList</td><td>40(+4) bytes</td><td>40(+4) bytes</td><td>64 (+8) bytes</td></tr>
+			<tr><td>LinkedList</td><td>48 (+24) bytes</td><td>48 (+24) bytes</td><td>80(+40) bytes</td></tr>
+			<tr><td>HashMap</td><td colspan='3'>120 (+32) bytes</td></tr>
+			<tr><td>HashSet</td><td colspan='3'>136 (+30) bytes</td></tr>
+			<tr><td>LinkedHashMap</td><td colspan='3'>160 (+32) bytes</td></tr>
+			<tr><td>LinkedHashSet</td><td colspan='3'>176 (+30) bytes</td></tr>
+			<tr><td>TreeMap</td><td colspan='3'>40 (+32) bytes</td></tr>
+			<tr><td>TreeSet</td><td colspan='3'>64 (+32) bytes</td></tr>
+			<tr><td>ConcurrentHashMap</td><td colspan='3'>1272 (+33) bytes</td></tr>
+			<tr><td>ConcurrentSkipListMap</td><td colspan='3'>104 (+36) bytes</td></tr>
+			<tr><td>CopyOnWriteArrayList</td><td colspan='3'>72 (+4) bytes</td></tr>
+			<tr><td>CopyOnWriteArraySet</td><td colspan='3'>88 (+4) bytes</td></tr>
+			<tr><td>ArrayBlockingQueue</td><td colspan='3'>144 (+4) bytes</td></tr>
+			<tr><td>LinkedBlockingQueue</td><td colspan='3'>200 (+216) bytes</td></tr>
+		</table>
+	</div>
