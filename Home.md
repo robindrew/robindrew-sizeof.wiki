@@ -35,7 +35,7 @@ long bytes = calculator.sizeOf(object);
 ```
 
 ### Identity Set
-The identity set is a Set<Object> containing all objects to ignore if encountered while traversing the hierarchy. The calculation adds objects to this set during its progress through the hierarchy to prevent it attempting to find the size of the same instance more than once. There will often be objects (perhaps static factory classes or singletons) that are referenced by some object in the hierarchy buy toy do not wish to be included in the calculation. To ignore them, simply create the set and add the instances to it before calling sizeof.
+The identity set is a Set<Object> containing all objects to ignore if encountered while traversing the hierarchy. The calculation adds objects to this set during its progress through the hierarchy to prevent it attempting to find the size of the same instance more than once. There will often be objects (perhaps static factory classes or singletons) that are referenced by some object in the hierarchy but you do not wish to be included in the calculation. To ignore them, simply create the set and add the instances to it before calling sizeof.
 
 ```java
 Set<Object> set = new IdentityHashSet();
