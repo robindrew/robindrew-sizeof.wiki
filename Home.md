@@ -57,7 +57,7 @@ A common problem with traversing an object hierarchy is when encountering long l
 ### Calculations
 How to calculate the size of a Java object
 
-Primitives
+### Primitives
 Any Java book will include the relative sizes of each of the basic types in one of its early chapters. The various instances of IArchitecture includes these as constants:
 
 ```java
